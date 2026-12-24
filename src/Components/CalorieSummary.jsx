@@ -1,17 +1,17 @@
 import {useState} from "react";
+import ProgressBar from "./ProgressBar";
 
-const CalorieSummary = () => {
-    const [dailyGoal, setDailyGoal] = useState(2000);
+const CalorieSummary = ({meals, dailyGoal, onDailyGoal, onCalorieSum}) => {
     const [inputValue, setInputValue] = useState("");
     const [inputError, setInputError] = useState("");
 
-    function changeDailyGoal(inputValue) {
+    const changeDailyGoal = () => {
         if (inputValue === "" || Number(inputValue) <= 0) {
-            setInputError("Vrijednost kalorija mora biti minimun 2000 kcal");
+            setInputError("Pogresan unos");
             return;
         }
 
-        setDailyGoal(Number(inputValue));
+        onDailyGoal(Number(inputValue));
         setInputValue("");
         setInputError("");
     }
@@ -20,18 +20,25 @@ const CalorieSummary = () => {
         <>
             <p>Dnevni cilj: {dailyGoal}</p>
 
-            <form>
+            <form onSubmit={(event) => event.preventDefault()}>
                 <input type="number" placeholder="Izaberi dnevni cilj" value={inputValue} onChange={(event) => {
                     setInputValue(event.currentTarget.value);
                 }}/>
 
-                {inputError ? <p>{inputError}</p> : <></>}
+                {inputError && <p>{inputError}</p>}
 
                 <button type="button" onClick={() => {
                     changeDailyGoal(inputValue);
                 }}>Postavi cilj
                 </button>
             </form>
+
+            <div>
+                <p>Uneseno: {onCalorieSum()} {(dailyGoal - onCalorieSum()) > 0 ? <>Preostalo: {dailyGoal - onCalorieSum()}</> : (dailyGoal - onCalorieSum()) === 0 ? <>Cilj
+                    ispunjen</> : <>Prekoracili ste maksimalni unos kalorija!</>}</p>
+            </div>
+
+            <ProgressBar meals={meals} dailyGoal={dailyGoal}/>
         </>
     );
 }
