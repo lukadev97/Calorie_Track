@@ -1,4 +1,4 @@
-import MealItem from "./MealItem";
+import MealItem from "../Templates/Snippets/MealItem";
 
 const MealList = ({mealList, onRemoveMeal, showStatistics, onShowStatistics}) => {
     const deleteMeal = (id) => {

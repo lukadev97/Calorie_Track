@@ -1,5 +1,5 @@
 import {useState} from "react";
-import ProgressBar from "./ProgressBar";
+import ProgressBar from "../Templates/Snippets/ProgressBar";
 
 const CalorieSummary = ({meals, dailyGoal, onDailyGoal, onCalorieSum}) => {
     const [inputValue, setInputValue] = useState("");
