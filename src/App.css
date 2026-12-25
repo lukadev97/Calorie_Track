@@ -1,38 +1,90 @@
-.App {
-  text-align: center;
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+html,
+body {
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #4e799e;
+    color: #f0f6fb;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+#root {
+    min-height: 100dvh;
+    background-color: #4e799e;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+.calorie-header {
+    background-color: #3f6688;
+    color: #f2f7fc;
+    border: 1px solid #638db0;
 }
 
-.App-link {
-  color: #61dafb;
+.calorie-card {
+    background-color: #c4d9ea;
+    color: #142b3f;
+    border: 1px solid #a6c2d9;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.calorie-subcard {
+    background-color: #d1e3f1;
+    color: #142b3f;
+    border-color: #aec9df;
+}
+
+.btn-calorie-primary {
+    background-color: #2f587a;
+    border-color: #2f587a;
+    color: #f2f7fc;
+}
+
+.btn-calorie-primary:hover,
+.btn-calorie-primary:focus {
+    background-color: #254864;
+    border-color: #254864;
+    color: #ffffff;
+}
+
+.btn-calorie-soft {
+    background-color: #dcebf6;
+    border-color: #93b5d1;
+    color: #16324a;
+}
+
+.btn-calorie-soft:hover,
+.btn-calorie-soft:focus {
+    background-color: #cbe0f0;
+    border-color: #7ca3c4;
+    color: #10283c;
+}
+
+.calorie-card .form-control,
+.calorie-card .form-select {
+    background-color: #e4eff8;
+    border-color: #a9c4da;
+    color: #142b3f;
+}
+
+.calorie-card .form-control:focus,
+.calorie-card .form-select:focus {
+    background-color: #edf5fc;
+    border-color: #4e799e;
+    color: #142b3f;
+    box-shadow: 0 0 0 0.2rem rgba(78, 121, 158, 0.22);
+}
+
+.container-fluid,
+.card,
+.card-body {
+    max-width: 100%;
+}
+
+@media (min-width: 768px) {
+    .calorie-card .card-title {
+        letter-spacing: -0.01em;
+    }
 }
