@@ -74,7 +74,7 @@ const MealForm = ({onAddMeal, onShowStatistics}) => {
                             className="form-select rounded-3"
                             value={inputMealTypeValue}
                             onChange={(event) => {
-                                setInputMealTypeValue(event.currentTarget.value);
+                                setInputMealTypeValue(event.currentTarget.selectedOptions[0].text);
                             }}
                         >
                             <option value="" disabled>Izaberite vrstu obroka</option>

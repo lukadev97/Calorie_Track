@@ -76,7 +76,7 @@ const MealStatistics = ({showStatistics, mealList, dailyGoal}) => {
                                                 : dailyGoal - meal.calorie === 0
                                                     ? <span className="text-success fw-semibold">Cilj ispunjen</span>
                                                     :
-                                                    <span className="text-danger fw-semibold">Prekoračili ste maksimalni unos kalorija za {meal.calorie - dailyGoal}!</span>}
+                                                    <span className="text-danger fw-semibold">Prekoračili ste maksimalni unos kalorija za {meal.calorie - dailyGoal} kcal!</span>}
                                         </p>
                                     </div>
                                 );
